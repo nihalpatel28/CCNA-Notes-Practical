@@ -1,0 +1,40 @@
+DEFAULT ROUTTING
+1-1-2026
+
+default routing is only possible when there are 2 routers on single outlet not possible in more than 2 routers 
+ip route route 0.0.0.0(ip) 0.0.0.0(subnetmask) 20.0.0.2(other router)
+
+step 1:- 
+place two routers with two switches with 2 pcs each switch has 2 pc in it 
+
+step 2:- 
+then switch off the routers and add the new port called serial port in both of the switch 
+called ' WIC-1T ' and after adding both of them switch on the router. 
+
+step 3:- connect the router to router with serial DCE wire on both side of router in serial port newly added. 
+
+step 4:- connect other with the normal wire wwith fa0/0 port or any other. 
+
+step 5:- now we will provide the commands in the router for giving the ip to the int fa0/0 willl be fastEthernet interface and int se0/0 will be the serial interface. 
+
+
+so here is the list of it 
+10.0.0.0 255.0.0.0 is our switch0 pcs range of ip so i router 0 we will provide the
+10.0.0.100 255.0.0.0 in int fe0/0
+20.0.0.10 255.0.0.0 will be the int se0/0.
+exit 
+and then 
+ip route 0.0.0.0 0.0.0.0 (ip of other router) 20.0.0.20
+int router 1.
+
+after that give the ip address to the pc of range or block of code of 
+10.0.0.1 255.0.0.0 
+default gateway will be 10.0.0.100
+
+no do the same with the router 2 in that ip add will be given like 
+30.0.0.100 255.0.0.0 in int fe0/0
+20.0.0.20 255.0.0.0 will be the int se0/0.
+
+exit and then 
+ip route 0.0.0.0 0.0.0.0 (ip of other ip) 20.0.0.10
+in router 2.

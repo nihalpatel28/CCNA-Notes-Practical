@@ -1,0 +1,37 @@
+RIP v1 (Routing Information Protocol)
+
+RIP is a standardized Distance Vector protocol,
+designed for use on smaller networks.
+
+• RIP sends out periodic routing updates (30 sec)
+• RIP sends out the full routing table every periodic update.
+• RIP uses a form of distance as its metric hopcount 15 (max.)
+• RIP uses the Bellman – ford Distance Vector algorithm to determine the best path to particular destination
+• RIP support only Classfull IP routing protocol
+• RIP send updates as broadcasts to address 255.255.255.255
+• RIP v1 not support VLSM
+• RIP support IP and IPX routing
+• RIP routes have an administrative distance of 120
+# RIP v1 Basic Configuration
+
+## Topology commands and how to perform
+
+
+172.16.1.2/16 ---- Router A ---- 172.17.1.1/16 ---- Router B ---- 172.18.1.1/16
+
+## Router A Configuration
+
+Router(config)# router rip  
+Router(config-router)# Network 172.16.0.0  
+Router(config-router)# Network 172.17.0.0 
+Router(config-router)#netwwork (ip of the current network for example router0 has switch0 which has pc0 and give the ip of that fa0/0 which is connected) 
+
+## Router B Configuration
+
+Router(config)# router rip  
+Router(config-router)# Network 172.17.0.0  
+Router(config-router)# Network 172.18.0.0
+Router(config-router)#netwwork (ip of the current network for example router0 has switch0 which has pc0 and give the ip of that fa0/0 which is connected) 
+
+
+

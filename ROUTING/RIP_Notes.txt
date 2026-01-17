@@ -1,0 +1,92 @@
+RIP DYNAMIC ROUTING – SETUP & VERIFICATION NOTES
+
+STEP 1: PLACE DEVICES
+
+-   Place 2 Routers
+-   Place 2 Switches
+-   Connect 2 PCs to each switch
+
+STEP 2: ADD SERIAL MODULE
+
+1.  Click Router
+2.  Go to Physical tab
+3.  Power OFF router
+4.  Insert WIC-1T module
+5.  Power ON router
+
+STEP 3: CONNECT CABLES
+
+-   Router to Router: Serial DCE cable
+-   Router to Switch: Straight-through cable
+-   PC to Switch: Normal copper cable
+
+STEP 4: ASSIGN IP ADDRESSES
+
+Router0: int fa0/0 ip address 10.0.0.100 255.0.0.0 no shutdown
+
+int se0/0 ip address 20.0.0.10 255.0.0.0 clock rate 64000 no shutdown
+
+Router1: int fa0/0 ip address 30.0.0.100 255.0.0.0 no shutdown
+
+int se0/0 ip address 20.0.0.20 255.0.0.0 no shutdown
+
+STEP 5: CONFIGURE RIP
+
+Router0: router rip version 2 no auto-summary network 10.0.0.0 network
+20.0.0.0
+
+Router1: router rip version 2 no auto-summary network 30.0.0.0 network
+20.0.0.0
+
+STEP 6: CONFIGURE PCs
+
+PC1: IP: 10.0.0.1 Mask: 255.0.0.0 Gateway: 10.0.0.100
+
+PC2: IP: 30.0.0.1 Mask: 255.0.0.0 Gateway: 30.0.0.100
+
+STEP 7: TEST CONNECTIVITY
+
+ping 30.0.0.1
+
+ALWAYS VERIFY (CHECKLIST)
+
+1.  Interface status show ip interface brief
+
+2.  RIP running show run | section rip
+
+3.  Routes learned show ip route (look for R routes)
+
+4.  Serial connectivity ping 20.0.0.20
+
+5.  Same RIP version on both routers
+
+6.  no auto-summary enabled
+
+7.  Correct network commands
+
+8.  Correct default gateway on PCs
+
+RIP SHORT NOTES
+
+-   RIP = Distance Vector protocol
+-   Metric = Hop Count
+-   Maximum hops = 15
+-   Updates every 30 seconds
+-   RIPv1 = Classful
+-   RIPv2 = Classless
+-   Supports VLSM
+-   Uses UDP port 520
+
+COMMON MISTAKES
+
+-   Wrong network statement
+-   Forgot version 2
+-   Interfaces shutdown
+-   Clock rate not set on DCE
+-   Wrong PC gateway
+
+STATIC VS RIP
+
+Static: - Manual routing - No automatic updates
+
+RIP: - Automatic updates - Dynamic routing
